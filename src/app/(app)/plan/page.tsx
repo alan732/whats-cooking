@@ -57,7 +57,7 @@ export default function PlanPage() {
 
       <div className="grid gap-3 md:grid-cols-2">
         {dates.map((d) => (
-          <Card key={d} className="space-y-2 p-4">
+          <Card key={d} className="min-w-0 space-y-2 p-4">
             <h2 className="font-medium">{d === today ? "Today" : new Date(d + "T00:00").toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "short" })}</h2>
             {SLOTS.map((slot) => {
               const e = plan[d]?.[slot];
