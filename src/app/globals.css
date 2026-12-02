@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 250 246 236;        /* warm ivory */
+  --surface: 255 255 255;
+  --sunken: 243 238 226;
+  --line: 229 222 206;
+  --ink: 38 38 36;          /* charcoal */
+  --muted: 112 108 98;
+  --leaf: 58 125 68;        /* natural green */
+  --leaf-soft: 226 238 224;
+  --saffron: 224 122 40;    /* warm orange */
+  --saffron-soft: 252 234 214;
+  --danger: 190 56 48;
+}
+.dark {
+  --bg: 24 24 22;
+  --surface: 34 34 31;
+  --sunken: 29 29 27;
+  --line: 58 57 52;
+  --ink: 240 237 228;
+  --muted: 160 156 146;
+  --leaf: 104 177 112;
+  --leaf-soft: 36 56 38;
+  --saffron: 240 150 70;
+  --saffron-soft: 64 44 26;
+  --danger: 230 110 100;
+}
+body { @apply bg-bg text-ink font-sans antialiased; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+@keyframes stepIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.step-enter { animation: stepIn 0.25s ease-out; }
+
+@keyframes steamRise {
+  0% { opacity: 0; transform: translateY(10px) scaleX(0.9); }
+  25% { opacity: 0.65; }
+  65% { opacity: 0.4; transform: translateY(-22px) translateX(4px) scaleX(1.08); }
+  100% { opacity: 0; transform: translateY(-42px) translateX(-3px) scaleX(1.18); }
+}
+@keyframes potSimmer {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-1.5px) rotate(-0.6deg); }
+  75% { transform: translateY(-1px) rotate(0.6deg); }
+}
+@keyframes tossArcA {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.95); opacity: 0.85; }
+  45% { transform: translate(-6px, -22px) rotate(-18deg) scale(1.06); opacity: 1; }
+  80% { transform: translate(-2px, -4px) rotate(6deg) scale(0.98); opacity: 0.9; }
+}
+@keyframes tossArcB {
+  0%, 100% { transform: translate(0, 0) rotate(0deg) scale(0.95); opacity: 0.85; }
+  50% { transform: translate(8px, -26px) rotate(22deg) scale(1.08); opacity: 1; }
+  85% { transform: translate(2px, -3px) rotate(-5deg) scale(0.98); opacity: 0.9; }
+}
+@keyframes bubblePop {
+  0%, 100% { transform: translateY(0) scale(0.6); opacity: 0.25; }
+  50% { transform: translateY(-7px) scale(1.15); opacity: 0.85; }
+}
+@keyframes emberGlow {
+  0%, 100% { opacity: 0.55; transform: scaleX(0.96); }
+  50% { opacity: 0.95; transform: scaleX(1.04); }
+}
+@keyframes splashTextIn {
+  0% { opacity: 0; transform: translateY(12px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.anim-steam-1 { animation: steamRise 2.2s ease-in-out infinite; }
+.anim-steam-2 { animation: steamRise 2.5s ease-in-out 0.45s infinite; }
+.anim-steam-3 { animation: steamRise 2.1s ease-in-out 0.9s infinite; }
+.anim-pot-simmer { transform-origin: 120px 140px; animation: potSimmer 1.6s ease-in-out infinite; }
+.anim-toss-a { transform-origin: center; animation: tossArcA 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.anim-toss-b { transform-origin: center; animation: tossArcB 2.0s cubic-bezier(0.37, 0, 0.63, 1) 0.35s infinite; }
+.anim-bubble-1 { animation: bubblePop 1.2s ease-in-out infinite; }
+.anim-bubble-2 { animation: bubblePop 1.4s ease-in-out 0.4s infinite; }
+.anim-bubble-3 { animation: bubblePop 1.1s ease-in-out 0.75s infinite; }
+.anim-ember { transform-origin: center; animation: emberGlow 1.5s ease-in-out infinite; }
+.anim-splash-title { animation: splashTextIn 0.6s ease-out 0.15s both; }
+.anim-splash-sub { animation: splashTextIn 0.6s ease-out 0.35s both; }
